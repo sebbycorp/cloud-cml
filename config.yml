@@ -4,9 +4,9 @@
 # All rights reserved.
 #
 
-# at this time, "aws" and "azure" are defined targets
+# at this time, "aws", "azure", and "gcp" are defined targets
 # make sure that you ran the prepare.sh / prepare.bat script!
-target: aws
+target: gcp
 
 aws:
   region: us-east-1
@@ -45,6 +45,24 @@ azure:
   size_compute: unused_at_the_moment
   storage_account: storage-account-name
   container_name: container-name
+
+gcp:
+  project_id: your-gcp-project-id
+  region: us-central1
+  zone: us-central1-a
+  bucket: bucket-name-goes-here
+  # machine_type: c2-standard-8
+  machine_type: c2-standard-16
+  machine_type_compute: c2-standard-16
+  # Use preemptible instances for cost savings (similar to AWS spot instances)
+  preemptible_instances:
+    use_preemptible_for_controller: false
+    use_preemptible_for_computes: false
+  # VPC configuration
+  vpc_name: ""
+  subnet_name: ""
+  # Enable disk encryption
+  enable_disk_encryption: false
 
 common:
   disk_size: 64

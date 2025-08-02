@@ -45,3 +45,23 @@ variable "azure_tenant_id" {
   description = "Azure tenant ID"
   default     = "notset"
 }
+
+# GCP related vars
+
+variable "gcp_project_id" {
+  type        = string
+  description = "GCP project ID for the deployment"
+  default     = "notset"
+}
+
+variable "gcp_region" {
+  type        = string
+  description = "GCP region for the deployment"
+  default     = "us-central1"
+}
+
+variable "gcp_credentials_file" {
+  type        = string
+  description = "Path to GCP service account credentials JSON file"
+  default     = "notset"
+}
