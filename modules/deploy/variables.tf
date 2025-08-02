@@ -42,3 +42,17 @@ variable "azure_tenant_id" {
   default     = ""
 }
 
+# GCP related vars
+
+variable "gcp_project_id" {
+  type        = string
+  description = "GCP project ID"
+  default     = ""
+}
+
+variable "gcp_credentials_file" {
+  type        = string
+  description = "Path to GCP service account credentials file"
+  default     = ""
+}
+
