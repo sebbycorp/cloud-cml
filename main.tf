@@ -32,6 +32,8 @@ module "deploy" {
   azure_tenant_id       = var.azure_tenant_id
   aws_access_key        = var.aws_access_key
   aws_secret_key        = var.aws_secret_key
+  gcp_project_id        = var.gcp_project_id
+  gcp_credentials_file  = var.gcp_credentials_file
 }
 
 provider "cml2" {

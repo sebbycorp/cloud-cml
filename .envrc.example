@@ -1,72 +1,41 @@
-#
-# This file is part of Cisco Modeling Labs
-# Copyright (c) 2024, Cisco Systems, Inc.
-# All rights reserved.
-#
+# Example environment file for Cisco Modeling Labs deployment
+# Copy this file to .envrc and configure with your actual values
+# If using direnv, run 'direnv allow' after copying
 
-#########
-# Configs
-#########
-#export TF_VAR_cfg_file=""
-#export TF_VAR_cfg_extra_vars=""
+# Common configuration
+export TF_VAR_cfg_file="config.yml"
 
-########
-# Clouds
-########
+# AWS configuration
+# Uncomment and configure if deploying to AWS
+#export TF_VAR_aws_access_key="your-aws-access-key"
+#export TF_VAR_aws_secret_key="your-aws-secret-key"
+#export AWS_PROFILE="your-aws-profile"
+#export AWS_REGION="us-east-1"
 
-#
-# AWS
-#
+# Azure configuration  
+# Uncomment and configure if deploying to Azure
+#export TF_VAR_azure_subscription_id="your-azure-subscription-id"
+#export TF_VAR_azure_tenant_id="your-azure-tenant-id"
+#export ARM_SUBSCRIPTION_ID="your-azure-subscription-id"
+#export ARM_TENANT_ID="your-azure-tenant-id"
+#export ARM_CLIENT_ID="your-azure-client-id"
+#export ARM_CLIENT_SECRET="your-azure-client-secret"
 
-#export TF_VAR_aws_access_key=""
-#export TF_VAR_aws_secret_key=""
+# GCP configuration
+# Uncomment and configure if deploying to GCP
+#export TF_VAR_gcp_project_id="your-gcp-project-id"
+#export TF_VAR_gcp_region="us-central1"
+#export TF_VAR_gcp_credentials_file="/path/to/your/service-account-key.json"
+#export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/service-account-key.json"
+#export GOOGLE_PROJECT="your-gcp-project-id"
+#export GOOGLE_REGION="us-central1"
 
-#
-# Azure
-#
+# Terraform configuration
+export TF_LOG="INFO"
+#export TF_LOG_PATH="terraform.log"
 
-#export TF_VAR_azure_subscription_id=""
-#export TF_VAR_azure_tenant_id=""
+# CML secrets (if using raw secrets instead of secret manager)
+#export TF_VAR_cml_admin_password="your-cml-admin-password"
 
-#########
-# Secrets
-#########
-
-#
-# Conjur
-#
-
-#export CONJUR_APPLIANCE_URL="https://conjur-server.example.com"
-#export CONJUR_ACCOUNT="example"
-## Initialize Conjur, saving the Certificate to the user's home in
-## ~/conjur-server.pem
-# conjur init --url "$CONJUR_APPLIANCE_URL" --account "$CONJUR_ACCOUNT" --force
-## Log in with a Host API Key.  The user's short hostname is used to identify
-## the host.  These would be set up ahead of time in Conjur.  This only needs
-## to be performed once.
-# conjur login --id "host/org/tenant/$(hostname -s)"
-# conjur whoami
-## Once you are logged in with the Conjur CLI, you can use the macOS Keychain
-## to access the required credentials to set up the environment variables.
-#export CONJUR_AUTHN_LOGIN="$(security find-generic-password -s ${CONJUR_APPLIANCE_URL}/authn -a login -w | cut -d ':' -f 2 | base64 -d -i -)"
-#export CONJUR_AUTHN_API_KEY="$(security find-generic-password -s ${CONJUR_APPLIANCE_URL}/authn -a password -w | cut -d ':' -f 2 | base64 -d -i -)"
-## Or, change for other OSes
-#export CONJUR_AUTHN_LOGIN=""
-#export CONJUR_AUTHN_API_KEY=""
-#export CONJUR_CERT_FILE="/etc/conjur.pem"
-# -or for Windows-
-#set CONJUR_APPLIANCE_URL=https://conjur-server.example.com
-#set CONJUR_ACCOUNT=example
-#set CONJUR_AUTHN_LOGIN=""
-#set CONJUR_AUTHN_API_KEY=""
-#set CONJUR_CERT_FILE=C:\conjur-server.pem
-
-#
-# Hashicorp Vault
-#
-
-#export VAULT_ADDR="https://vault-server.example.com:8200"
-## This logs into the Vault CLI and refreshes the users' token.
-# vault login #-method=ldap
-# -or for Windows-
-#set VAULT_ADDR=https://vault-server.example.com:8200
+# Additional configuration for development
+#export TF_VAR_cfg_extra_vars="extra-vars.yml"
